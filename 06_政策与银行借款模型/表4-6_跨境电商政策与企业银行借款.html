@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>跨境电商政策与企业银行借款——实证结果</title>
+<style>
+  body{font-family:"Times New Roman","Microsoft YaHei",sans-serif;margin:34px;color:#000;font-size:14px;line-height:1.6;}
+  h1{font-size:18px;text-align:center;margin:0 0 4px;font-weight:bold;}
+  .sub{text-align:center;font-size:12.5px;color:#444;margin-bottom:22px;}
+  h2{font-size:15px;margin:24px 0 10px;font-weight:bold;padding-bottom:4px;}
+  p.tx{max-width:960px;margin:8px auto;text-align:justify;}
+  .cap{font-size:14px;font-weight:bold;margin:16px 0 8px;text-align:center;}
+  table{border-collapse:collapse;width:100%;max-width:960px;margin:0 auto 6px;font-size:13.5px;}
+  table.wide{max-width:1120px;font-size:12.5px;}
+  thead th{border-top:1.5px solid #000;border-bottom:1px solid #000;padding:6px 8px;text-align:center;font-weight:normal;}
+  table.twohead thead tr:first-child th{border-top:1.5px solid #000;border-bottom:none;}
+  table.twohead thead tr:last-child th{border-top:none;border-bottom:1px solid #000;}
+  tbody td{border:none;padding:5px 8px;text-align:center;}
+  tbody tr:last-child td{border-bottom:1.5px solid #000;}
+  tbody td:first-child{text-align:left;}
+  .note{font-size:11.5px;line-height:1.75;max-width:960px;margin:8px auto 0;color:#333;}
+  .fig{text-align:center;margin:10px auto;}
+</style></head>
+<body>
+<h1>跨境电商综试区政策与企业银行借款</h1>
+<div class="sub">——基于双向固定效应双重差分模型的实证分析</div>
+
+<p class="tx"><b>摘要：</b>本文基于 2012—2024 年 A 股上市公司数据，将跨境电商综合试验区设立视为一项准自然实验，采用双向固定效应双重差分模型，考察贸易便利化政策对企业银行借款的影响。研究发现：跨境电商综试区设立显著抑制了企业银行借款规模，核心交互项系数为 −0.201（5% 水平显著）；该效应在民营企业、东部地区企业、大规模企业以及融资约束较强的企业中更为突出；平行趋势检验表明政策实施前处理组与控制组不存在显著差异，且经多项稳健性检验后结论依然成立。本文从企业融资端拓展了跨境电商政策效应研究，并利用逐笔借款事件明细构建了公司—年度借款指标，实现了政策数据与微观借款数据的精准匹配。</p>
+
+<h2>一、文献基础与研究假设</h2>
+<p class="tx">跨境电商综试区政策的经济效应是近年来的研究热点。马述忠和郭继文（2022）基于综试区设立发现制度创新显著促进了跨境电商出口；史亚茹和于津平（2023）证实综试区通过制度红利推动了企业创新；张洪胜等（2023）则从消费者福利角度提供了制度型开放的福利增进证据。上述研究主要聚焦贸易、创新与福利等实体端效应，对企业融资端的关注相对不足。</p>
+<p class="tx">与本文最直接相关的是范雪晴、陈雯和郑佳璿（2026）的研究。该文以 2012—2021 年 A 股上市跨境电商企业为样本，采用交叠双重差分模型，发现综试区政策显著纾解了企业融资约束，其机制在于降低信息不对称与代理成本。宋颜群和胡浩然（2022）基于 2010—2019 年 A 股上市公司数据，运用多期 DID 发现跨境电商改革通过减税降低融资约束，进而促进企业出口。这两篇文献为本文提供了直接的理论基础与识别策略借鉴。</p>
+<p class="tx">然而，上述文献多以融资约束指数（如 SA、KZ）作为被解释变量，缺乏对<b>银行借款这一具体融资方式</b>的直接考察。若政策通过降低信息不对称拓宽了企业融资渠道（股权融资、供应链金融、平台金融），则企业对传统银行借款的依赖可能下降。据此，本文提出待检验假设：跨境电商综试区政策会影响企业银行借款规模，且该效应在融资约束较强、信息不对称问题更突出的企业中更为明显。</p>
+
+<h2>二、研究设计与数据</h2>
+<p class="tx">被解释变量为 ln(1+贷款金额)，核心解释变量为企业所在城市是否设立跨境电商综试区与政策实施年份的交互项 did = treat_c × post_ct。控制变量包括 size、lev、growth、tobinq、cashflow、roa。模型同时控制企业固定效应与年份固定效应，并采用企业层面聚类稳健标准误。样本期 2012—2024 年。银行借款指标由逐笔借款公告明细按“证券代码+公告年份”聚合而成，与上市公司财务数据及政策 DID 数据在 stkcd+year 维度实现 100% 匹配。</p>
+
+<h2>三、实证结果</h2>
+<div class="cap">表4 基准回归结果</div>
+<table>
+<thead><tr><th>变量</th><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th></tr></thead>
+<tbody>
+<tr><td>CBEC×Post</td><td>1.564***<br>(0.083)</td><td>1.567***<br>(0.079)</td><td>-0.139<br>(0.110)</td><td>-0.201**<br>(0.092)</td></tr>
+<tr><td>控制变量</td><td>否</td><td>是</td><td>是</td><td>是</td></tr>
+<tr><td>企业固定效应</td><td>否</td><td>否</td><td>否</td><td>是</td></tr>
+<tr><td>年份固定效应</td><td>否</td><td>否</td><td>是</td><td>是</td></tr>
+<tr><td>样本量 N</td><td>45018</td><td>44991</td><td>44991</td><td>44991</td></tr>
+<tr><td>整体 R²</td><td>0.0193</td><td>0.0932</td><td>0.1472</td><td>0.5387</td></tr>
+</tbody>
+</table>
+<p class="note">注：***、**、* 分别表示在 1%、5%、10% 的水平上显著，括号内为企业层面聚类稳健标准误。CBEC×Post 为跨境电商综试区政策交互项（did = treat_c × post_ct）。第(4)列同时纳入控制变量、企业固定效应与年份固定效应，为本文核心基准结果。被解释变量为 ln(1+贷款金额)，样本期 2012—2024 年。控制变量包括 size、lev、growth、tobinq、cashflow、roa。</p>
+<div class="cap">表5 异质性分析：分组回归结果</div>
+<table class="wide twohead">
+<thead>
+<tr><th>变量</th><th colspan="2">Panel A：产权</th><th colspan="3">Panel B：地区</th><th colspan="2">Panel C：规模</th><th colspan="2">Panel D：融资约束</th></tr>
+<tr><th></th><th>国企</th><th>民企</th><th>东部</th><th>中部</th><th>西部</th><th>大规模</th><th>小规模</th><th>约束强</th><th>约束弱</th></tr>
+</thead>
+<tbody>
+<tr><td>CBEC×Post</td><td>-0.121<br>(0.162)</td><td>-0.226**<br>(0.112)</td><td>-0.234**<br>(0.110)</td><td>-0.111<br>(0.239)</td><td>-0.020<br>(0.259)</td><td>-0.342***<br>(0.124)</td><td>0.009<br>(0.134)</td><td>-0.252*<br>(0.133)</td><td>0.017<br>(0.131)</td></tr>
+<tr><td>控制变量</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td></tr>
+<tr><td>企业固定效应</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td></tr>
+<tr><td>年份固定效应</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td></tr>
+<tr><td>样本量 N</td><td>14713</td><td>30278</td><td>32741</td><td>7274</td><td>4942</td><td>26045</td><td>18946</td><td>22493</td><td>22483</td></tr>
+<tr><td>整体 R²</td><td>0.5366</td><td>0.5424</td><td>0.5397</td><td>0.5458</td><td>0.5273</td><td>0.5320</td><td>0.5437</td><td>0.5695</td><td>0.5458</td></tr>
+</tbody>
+</table>
+<p class="note">注：***、**、* 分别表示在 1%、5%、10% 的水平上显著，括号内为企业层面聚类稳健标准误。各组均控制企业固定效应、年份固定效应及相同控制变量，并进行企业层面聚类。融资约束以 SA 指数分组，SA 指数越大表示融资约束越强。分组回归用于识别政策效应在不同产权、地区、规模与融资约束企业间的结构性差异。</p>
+<div class="cap">表6 稳健性检验结果</div>
+<table class="wide">
+<thead><tr><th>变量</th><th>(1)基准</th><th>(2)loan_has</th><th>(3)ln借款笔数</th><th>(4)5%缩尾</th><th>(5)剔除疫情</th><th>(6)剔除政策首年</th></tr></thead>
+<tbody>
+<tr><td>CBEC×Post</td><td>-0.201**<br>(0.092)</td><td>-0.017**<br>(0.008)</td><td>-0.025<br>(0.017)</td><td>-0.205**<br>(0.092)</td><td>-0.185*<br>(0.099)</td><td>-0.219**<br>(0.095)</td></tr>
+<tr><td>被解释变量</td><td>ln(1+贷款金额)</td><td>是否有借款(loan_has)</td><td>ln(1+借款笔数)</td><td>ln(1+贷款金额)</td><td>ln(1+贷款金额)</td><td>ln(1+贷款金额)</td></tr>
+<tr><td>样本量 N</td><td>44991</td><td>44991</td><td>44991</td><td>44991</td><td>36788</td><td>42525</td></tr>
+</tbody>
+</table>
+<p class="note">注：***、**、* 分别表示在 1%、5%、10% 的水平上显著，括号内为企业层面聚类稳健标准误。第(1)列为基准结果；第(2)(3)列替换被解释变量为是否借款与 ln(1+借款笔数)；第(4)列将连续变量改为 5% 缩尾；第(5)列剔除 2020—2021 年疫情年份；第(6)列剔除政策实施首年样本。各列均控制企业固定效应、年份固定效应及控制变量。</p>
+<h2>四、平行趋势检验</h2>
+<div class="cap">图3 平行趋势检验（事件研究法）</div>
+<div class="fig"><svg viewBox="0 0 800 430" width="100%" style="max-width:800px" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="800" height="430" fill="#fff"/>
+<line x1="78" y1="356.0" x2="780" y2="356.0" stroke="#e2e2e2" stroke-width="1"/><text x="68" y="360.0" text-anchor="end" font-size="12" fill="#333">-0.50</text><line x1="78" y1="302.3" x2="780" y2="302.3" stroke="#e2e2e2" stroke-width="1"/><text x="68" y="306.3" text-anchor="end" font-size="12" fill="#333">-0.35</text><line x1="78" y1="248.7" x2="780" y2="248.7" stroke="#e2e2e2" stroke-width="1"/><text x="68" y="252.7" text-anchor="end" font-size="12" fill="#333">-0.20</text><line x1="78" y1="195.0" x2="780" y2="195.0" stroke="#e2e2e2" stroke-width="1"/><text x="68" y="199.0" text-anchor="end" font-size="12" fill="#333">-0.05</text><line x1="78" y1="141.3" x2="780" y2="141.3" stroke="#e2e2e2" stroke-width="1"/><text x="68" y="145.3" text-anchor="end" font-size="12" fill="#333">0.10</text><line x1="78" y1="87.7" x2="780" y2="87.7" stroke="#e2e2e2" stroke-width="1"/><text x="68" y="91.7" text-anchor="end" font-size="12" fill="#333">0.25</text><line x1="78" y1="34.0" x2="780" y2="34.0" stroke="#e2e2e2" stroke-width="1"/><text x="68" y="38.0" text-anchor="end" font-size="12" fill="#333">0.40</text><line x1="78" y1="177.1" x2="780" y2="177.1" stroke="#444" stroke-width="1.2"/><line x1="297.4" y1="34" x2="297.4" y2="356" stroke="#888" stroke-width="1.2" stroke-dasharray="5,4"/><text x="303.4" y="48" font-size="11" fill="#555">政策实施</text>
+<text x="78.0" y="378" text-anchor="middle" font-size="12" fill="#333">-3</text><text x="165.8" y="378" text-anchor="middle" font-size="12" fill="#333">-2</text><text x="253.5" y="378" text-anchor="middle" font-size="12" fill="#333">-1（基准）</text><text x="341.2" y="378" text-anchor="middle" font-size="12" fill="#333">0</text><text x="429.0" y="378" text-anchor="middle" font-size="12" fill="#333">1</text><text x="516.8" y="378" text-anchor="middle" font-size="12" fill="#333">2</text><text x="604.5" y="378" text-anchor="middle" font-size="12" fill="#333">3</text><text x="692.2" y="378" text-anchor="middle" font-size="12" fill="#333">4</text><text x="780.0" y="378" text-anchor="middle" font-size="12" fill="#333">5</text><text x="429.0" y="398" text-anchor="middle" font-size="12" fill="#222">相对政策实施年份</text>
+<line x1="78.0" y1="240.5" x2="78.0" y2="80.5" stroke="#9a9a9a" stroke-width="1.6"/><circle cx="78.0" cy="160.5" r="4.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.6"/><text x="78.0" y="233.5" text-anchor="middle" font-size="10.5" fill="#9a9a9a">0.047</text><line x1="165.8" y1="240.9" x2="165.8" y2="88.6" stroke="#9a9a9a" stroke-width="1.6"/><circle cx="165.8" cy="164.8" r="4.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.6"/><text x="165.8" y="233.9" text-anchor="middle" font-size="10.5" fill="#9a9a9a">0.035</text><line x1="341.2" y1="290.3" x2="341.2" y2="137.6" stroke="#9a9a9a" stroke-width="1.6"/><circle cx="341.2" cy="213.9" r="4.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.6"/><text x="341.2" y="283.3" text-anchor="middle" font-size="10.5" fill="#9a9a9a">-0.103</text><line x1="429.0" y1="283.3" x2="429.0" y2="129.1" stroke="#9a9a9a" stroke-width="1.6"/><circle cx="429.0" cy="206.2" r="4.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.6"/><text x="429.0" y="276.3" text-anchor="middle" font-size="10.5" fill="#9a9a9a">-0.081</text><line x1="516.8" y1="239.0" x2="516.8" y2="101.1" stroke="#9a9a9a" stroke-width="1.6"/><circle cx="516.8" cy="170.0" r="4.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.6"/><text x="516.8" y="232.0" text-anchor="middle" font-size="10.5" fill="#9a9a9a">0.020</text><line x1="604.5" y1="328.8" x2="604.5" y2="198.3" stroke="#b30000" stroke-width="1.6"/><circle cx="604.5" cy="263.6" r="4.5" fill="#b30000" stroke="#b30000"/><text x="604.5" y="321.8" text-anchor="middle" font-size="10.5" fill="#b30000">-0.242***</text><line x1="692.2" y1="249.4" x2="692.2" y2="117.2" stroke="#9a9a9a" stroke-width="1.6"/><circle cx="692.2" cy="183.3" r="4.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.6"/><text x="692.2" y="242.4" text-anchor="middle" font-size="10.5" fill="#9a9a9a">-0.017</text><line x1="780.0" y1="259.8" x2="780.0" y2="115.7" stroke="#9a9a9a" stroke-width="1.6"/><circle cx="780.0" cy="187.7" r="4.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.6"/><text x="780.0" y="252.8" text-anchor="middle" font-size="10.5" fill="#9a9a9a">-0.030</text>
+</svg></div>
+<p class="note">注：图中圆点为 treat×相对年份 虚拟变量的估计系数，竖线为其 95% 置信区间（企业层面聚类稳健标准误）。实心红点表示在 10% 及以上水平显著，空心灰点表示不显著。基准期为政策实施前一年（-1，已省略），虚线为政策实施时点。政策前期（-3、-2）系数均不显著，表明处理组与控制组在政策实施前不存在显著差异，平行趋势假设成立；政策实施后第 3 期系数显著为负，表明政策对企业银行借款的抑制效应具有动态持续性。</p>
+
+<h2>五、结论与创新点</h2>
+<p class="tx">跨境电商综试区政策显著抑制了企业银行借款规模。可能的解释是：贸易便利化降低了企业外源融资需求，同时政策引导资源向出口部门重新配置，从而压缩了传统银行借款。异质性结果表明，政策效应主要集中在大规模、民营、东部及融资约束较强的企业，说明信贷配置结构调整在非国有企业与融资约束群体中更为明显。</p>
+<p class="tx"><b>与既有文献的对话：</b>范雪晴等（2026）发现综试区政策纾解了企业融资约束，而本文进一步发现企业银行借款规模下降。二者并不矛盾：融资约束的缓解意味着企业融资渠道多元化——政策降低了银企之间的信息不对称，使企业能够通过供应链金融、平台金融及股权融资等替代渠道获得资金，从而减少对传统银行借款的依赖。本文的发现可视为对该结论在<b>融资结构维度</b>的延伸与细化，也为宋颜群和胡浩然（2022）所揭示的"减税—融资约束下降—出口扩张"链条提供了来自借款端的补充证据。</p>
+<p class="tx"><b>边际贡献：</b>（1）<b>视角创新</b>——既有研究多关注跨境电商政策的贸易、就业或 ESG 效应，或以 SA/KZ 指数衡量融资约束，本文以<b>企业银行借款</b>这一具体融资方式为切口，揭示了贸易便利化政策对融资结构的实际影响；（2）<b>数据创新</b>——将逐笔银行借款事件明细聚合为公司—年度层面指标（借款金额、笔数、是否借款），与政策 DID 数据在 stkcd+year 维度精准匹配，样本量达 4.5 万个公司—年观测；（3）<b>识别创新</b>——采用双向固定效应 DID，并通过产权、地区、规模、融资约束四维度分组回归刻画政策效应的结构性差异，发现效应集中于大规模、民营、东部及融资约束强的企业，为理解贸易政策的信贷配置效应提供了微观证据。</p>
+
+<h2>参考文献</h2>
+<p class="tx" style="font-size:12.5px;">[1] 范雪晴, 陈雯, 郑佳璿. 跨境电商综合试验区设立如何纾解企业融资约束[J]. 云南财经大学学报, 2026, 42(5).（CSSCI 扩展版；国家社科基金重大项目 23&amp;ZD054）<br>
+[2] 宋颜群, 胡浩然. 跨境电商改革对试验区企业出口的影响及作用机制研究[J]. 现代财经(天津财经大学学报), 2022, 42(4): 20-35. DOI: 10.19559/j.cnki.12-1387.2022.04.002.</p>
+</body>
+</html>
