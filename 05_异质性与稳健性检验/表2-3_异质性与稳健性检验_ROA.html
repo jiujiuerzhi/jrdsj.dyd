@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>异质性与稳健性检验结果（三线表）</title>
+<style>
+  body{font-family:"Times New Roman","Microsoft YaHei",sans-serif;margin:32px;color:#000;font-size:14px;}
+  .cap{font-size:14px;font-weight:bold;margin:18px 0 10px;text-align:center;}
+  table{border-collapse:collapse;width:100%;max-width:880px;margin:0 auto;font-size:14px;}
+  thead th{border-top:1.5px solid #000;border-bottom:1px solid #000;padding:6px 12px;text-align:center;font-weight:normal;}
+  tbody td{border:none;padding:5px 12px;text-align:center;}
+  tbody tr:last-child td{border-bottom:1.5px solid #000;}
+  tbody td:first-child{text-align:left;}
+  tbody tr.dimrow td{text-align:left;font-weight:bold;padding-top:9px;}
+  .note{font-size:12px;line-height:1.8;max-width:880px;margin:12px auto 0;}
+</style>
+</head>
+<body>
+<div class="cap">表2 异质性分析（被解释变量：ROA）</div>
+<table>
+<thead>
+<tr><th>分组</th><th>CBEC×Post</th><th>t 值</th><th>样本量</th></tr>
+</thead>
+<tbody>
+<tr class="dimrow"><td colspan="4">产权性质</td></tr><tr><td>国有企业</td><td>-0.0033**<br>(0.0016)</td><td>-2.01</td><td>21430</td></tr><tr><td>民营企业</td><td>-0.0040***<br>(0.0014)</td><td>-2.86</td><td>34870</td></tr><tr class="dimrow"><td colspan="4">地区</td></tr><tr><td>东部</td><td>-0.0029**<br>(0.0012)</td><td>-2.31</td><td>39925</td></tr><tr><td>中部</td><td>-0.0039<br>(0.0025)</td><td>-1.55</td><td>9724</td></tr><tr><td>西部</td><td>-0.0049<br>(0.0034)</td><td>-1.46</td><td>6620</td></tr><tr class="dimrow"><td colspan="4">行业</td></tr><tr><td>制造业</td><td>-0.0031**<br>(0.0013)</td><td>-2.47</td><td>37005</td></tr><tr><td>非制造业</td><td>-0.0020<br>(0.0019)</td><td>-1.04</td><td>19295</td></tr><tr class="dimrow"><td colspan="4">企业规模</td></tr><tr><td>大规模</td><td>-0.0043***<br>(0.0013)</td><td>-3.42</td><td>33294</td></tr><tr><td>小规模</td><td>-0.0024<br>(0.0018)</td><td>-1.31</td><td>23006</td></tr>
+</tbody>
+</table>
+<p class="note">
+注：***、**、* 分别表示 1%、5%、10% 显著；括号内为企业聚类稳健标准误。各回归均控制 size、lev、growth、tobinq、cashflow、board、indep、top1、listage、firmage 及企业/年份双向固定效应。<br>
+规模按企业样本期内 size 均值的中位数分组；地区中东部=region2、中部=region1、西部=region0；制造业=行业代码 C 开头。
+</p>
+
+<div class="cap">表3 稳健性检验（被解释变量：ROA）</div>
+<table>
+<thead>
+<tr><th>设定</th><th>CBEC×Post</th><th>t 值</th><th>样本量</th></tr>
+</thead>
+<tbody>
+<tr><td>基准（1%缩尾、企业聚类）</td><td>-0.0036***<br>(0.0011)</td><td>-3.40</td><td>56300</td></tr><tr><td>替换被解释变量：ROE</td><td>-0.0042*<br>(0.0024)</td><td>-1.76</td><td>56231</td></tr><tr><td>被解释变量提前一期</td><td>-0.0066***<br>(0.0012)</td><td>-5.54</td><td>51872</td></tr><tr><td>剔除政策生效当年</td><td>-0.0050***<br>(0.0012)</td><td>-4.10</td><td>53544</td></tr><tr><td>剔除直辖市</td><td>-0.0029**<br>(0.0012)</td><td>-2.47</td><td>45156</td></tr><tr><td>5%缩尾处理</td><td>-0.0034***<br>(0.0008)</td><td>-4.20</td><td>56300</td></tr><tr><td>按城市聚类标准误</td><td>-0.0036***<br>(0.0014)</td><td>-2.63</td><td>56300</td></tr>
+</tbody>
+</table>
+<p class="note">
+注：***、**、* 分别表示 1%、5%、10% 显著；括号内为聚类稳健标准误（默认按企业聚类）。<br>
+"被解释变量提前一期"指用下一期 ROA 检验政策的滞后效应；"剔除政策生效当年"去除 eff_year 当年观测；"剔除直辖市"去除北京、上海、天津、重庆；"按城市聚类"改用城市层面聚类标准误。<br>
+结论：7 种设定下核心系数均为负，除替换 ROE 为边缘显著（*）外均高度显著，基准回归结论稳健。
+</p>
+</body>
+</html>

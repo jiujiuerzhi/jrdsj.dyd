@@ -1,0 +1,137 @@
+[
+  {
+    "year": "2012",
+    "events": 2841,
+    "firms": 876,
+    "amount_wan": 47194232.48,
+    "amount_yi": 4719.42,
+    "amount_n": 2594,
+    "amount_missing": 247
+  },
+  {
+    "year": "2013",
+    "events": 6452,
+    "firms": 1245,
+    "amount_wan": 205220761.08,
+    "amount_yi": 20522.08,
+    "amount_n": 6443,
+    "amount_missing": 9
+  },
+  {
+    "year": "2014",
+    "events": 9436,
+    "firms": 1568,
+    "amount_wan": 424801779.49,
+    "amount_yi": 42480.18,
+    "amount_n": 9434,
+    "amount_missing": 2
+  },
+  {
+    "year": "2015",
+    "events": 11187,
+    "firms": 1750,
+    "amount_wan": 590266163.25,
+    "amount_yi": 59026.62,
+    "amount_n": 11186,
+    "amount_missing": 1
+  },
+  {
+    "year": "2016",
+    "events": 13045,
+    "firms": 1723,
+    "amount_wan": 564000547.8,
+    "amount_yi": 56400.05,
+    "amount_n": 13044,
+    "amount_missing": 1
+  },
+  {
+    "year": "2017",
+    "events": 17027,
+    "firms": 2288,
+    "amount_wan": 1541201908.81,
+    "amount_yi": 154120.19,
+    "amount_n": 17024,
+    "amount_missing": 3
+  },
+  {
+    "year": "2018",
+    "events": 19216,
+    "firms": 2577,
+    "amount_wan": 1280878440.57,
+    "amount_yi": 128087.84,
+    "amount_n": 19211,
+    "amount_missing": 5
+  },
+  {
+    "year": "2019",
+    "events": 20240,
+    "firms": 2770,
+    "amount_wan": 1496968804.4,
+    "amount_yi": 149696.88,
+    "amount_n": 20217,
+    "amount_missing": 23
+  },
+  {
+    "year": "2020",
+    "events": 21104,
+    "firms": 2876,
+    "amount_wan": 1999911499.71,
+    "amount_yi": 199991.15,
+    "amount_n": 21066,
+    "amount_missing": 38
+  },
+  {
+    "year": "2021",
+    "events": 21921,
+    "firms": 3265,
+    "amount_wan": 1854595976.76,
+    "amount_yi": 185459.6,
+    "amount_n": 21864,
+    "amount_missing": 57
+  },
+  {
+    "year": "2022",
+    "events": 24861,
+    "firms": 3667,
+    "amount_wan": 3193724321.46,
+    "amount_yi": 319372.43,
+    "amount_n": 24728,
+    "amount_missing": 133
+  },
+  {
+    "year": "2023",
+    "events": 26744,
+    "firms": 3987,
+    "amount_wan": 2580488105.6,
+    "amount_yi": 258048.81,
+    "amount_n": 26665,
+    "amount_missing": 79
+  },
+  {
+    "year": "2024",
+    "events": 27143,
+    "firms": 4190,
+    "amount_wan": 2823438343.5,
+    "amount_yi": 282343.83,
+    "amount_n": 27018,
+    "amount_missing": 125
+  },
+  {
+    "year": "2025",
+    "events": 17625,
+    "firms": 3701,
+    "amount_wan": 2259541349.62,
+    "amount_yi": 225954.13,
+    "amount_n": 17478,
+    "amount_missing": 147
+  },
+  {
+    "year": "4580",
+    "events": 1,
+    "firms": 1,
+    "amount_wan": 3000.0,
+    "amount_yi": 0.3,
+    "amount_n": 1,
+    "amount_missing": 0
+  }
+]

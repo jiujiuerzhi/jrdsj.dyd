@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图2 行业平均银行借款水平</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#fff; color:#2C2C2A; margin:0; padding:24px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  h1 { font-size:16px; font-weight:500; margin:0 0 4px; }
+  .sub { font-size:13px; color:#5F5E5A; margin:0 0 16px; }
+  .chart { width:100%; height:660px; }
+  .note { font-size:12px; color:#888780; margin-top:14px; line-height:1.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>图2 各行业上市公司平均银行借款水平（2012—2025）</h1>
+  <p class="sub">每家公司样本期借款金额上限合计，按行业门类取均值；行业来自控制变量 dta，匹配率 94.5%</p>
+  <div class="chart"><canvas id="c2"></canvas></div>
+  <p class="note">
+    口径：以证券代码匹配《上市公司向银行借款.xlsx》与《上市公司 控制变量.dta》，得到 4,907 家有行业信息的借款公司；
+    对每家公司在整个样本期的贷款金额上限求和，再按行业门类取平均，单位亿元。<br>
+    说明：均值为累计数且受少数大额借款公司影响，各行业中位数普遍显著低于均值（如综合行业均值 1,053 亿、中位数仅 141 亿）；
+    教育行业仅 2 家公司、住宿餐饮 10 家，样本过小仅供参考。<br>
+    数据来源：上市公司向银行借款.xlsx；上市公司 控制变量_剔除金融剔除ST或PT已缩尾.dta。
+  </p>
+</div>
+<script>
+const labels=['建筑业','综合','租赁和商务服务业','采矿业','居民服务修理','电力热力燃气及水','农林牧渔业','房地产业','批发和零售业','制造业(石化医药橡胶)','制造业(金属机械电子)','交通运输仓储邮政','制造业(农副食品纺织)','水利环境公共设施','卫生和社会工作','科研和技术服务业','制造业(其他)','信息传输软件信息服务','住宿和餐饮业','文化体育娱乐业','教育'];
+const vals=[1232.18,1052.79,968.98,905.59,895.27,772.54,693.10,626.09,624.40,458.16,370.36,336.03,267.41,236.02,193.25,190.31,187.07,173.07,142.32,118.58,85.69];
+new Chart(document.getElementById('c2'),{
+ type:'bar',
+ data:{labels:labels,datasets:[{
+   label:'平均借款(亿元)',data:vals,
+   backgroundColor:vals.map((v,i)=>i<3?'#185FA5':'#85B7EB'),
+   borderWidth:0,barPercentage:0.82
+ }]},
+ options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' 平均借款 '+c.parsed.x+' 亿元'}}},
+   scales:{
+     x:{grid:{color:'rgba(211,209,199,0.5)'},ticks:{color:'#5F5E5A',font:{size:12},callback:v=>v+' 亿'}},
+     y:{grid:{display:false},ticks:{color:'#2C2C2A',font:{size:12},autoSkip:false}}
+   }
+ }
+});
+</script>
+</body>
+</html>

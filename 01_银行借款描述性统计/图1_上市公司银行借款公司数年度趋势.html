@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图1 上市公司银行借款公司数年度趋势</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background:#fff; color:#2C2C2A; margin:0; padding:24px; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size:16px; font-weight:500; margin:0 0 4px; }
+  .sub { font-size:13px; color:#5F5E5A; margin:0 0 16px; }
+  .chart { width:100%; height:460px; }
+  .note { font-size:12px; color:#888780; margin-top:14px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>图1 涉及银行借款的上市公司家数年度趋势（2012—2025）</h1>
+  <p class="sub">按公告年份统计，证券代码去重；数据来自《上市公司向银行借款.xlsx》</p>
+  <div class="chart"><canvas id="c1"></canvas></div>
+  <p class="note">
+    说明：2012 年 876 家，2024 年增至 4,190 家，约增长 4.8 倍，整体呈持续上升趋势，仅 2016 年小幅回落。<br>
+    2025 年数据仅覆盖 1—5 月（橙色点），不完整，不可与完整年份直接比较。年度样本量：2012—2024 为完整年度。
+  </p>
+</div>
+<script>
+const years=['2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const vals=[876,1245,1568,1750,1723,2288,2577,2770,2876,3265,3667,3987,4190,3701];
+new Chart(document.getElementById('c1'),{
+ type:'line',
+ data:{labels:years,datasets:[{
+   label:'上市公司家数',data:vals,borderColor:'#185FA5',backgroundColor:'rgba(229,241,251,0.55)',
+   borderWidth:2.5,fill:true,tension:0.25,
+   pointBackgroundColor:vals.map((_,i)=>i===vals.length-1?'#EF9F27':'#185FA5'),
+   pointBorderColor:'#ffffff',pointBorderWidth:1.5,
+   pointRadius:vals.map((_,i)=>i===vals.length-1?6:4),pointHoverRadius:7
+ }]},
+ options:{responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.parsed.y+' 家'}}},
+   scales:{
+     x:{grid:{display:false},ticks:{color:'#5F5E5A',font:{size:12},autoSkip:false,maxRotation:45}},
+     y:{beginAtZero:true,grid:{color:'rgba(211,209,199,0.5)'},ticks:{color:'#5F5E5A',font:{size:12},callback:v=>v+' 家'}}
+   }
+ }
+});
+</script>
+</body>
+</html>

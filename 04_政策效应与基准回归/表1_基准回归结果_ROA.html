@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>基准回归结果（三线表）</title>
+<style>
+  body{font-family:"Times New Roman","Microsoft YaHei",sans-serif;margin:32px;color:#000;font-size:14px;}
+  .cap{font-size:14px;font-weight:bold;margin-bottom:10px;text-align:center;}
+  table{border-collapse:collapse;width:100%;max-width:880px;margin:0 auto;font-size:14px;}
+  thead th{border-top:1.5px solid #000;border-bottom:1px solid #000;padding:6px 12px;text-align:center;font-weight:normal;}
+  tbody td{border:none;padding:5px 12px;text-align:center;}
+  tbody tr:last-child td{border-bottom:1.5px solid #000;}
+  tbody td:first-child{text-align:left;}
+</style>
+</head>
+<body>
+<div class="cap">表1 基准回归结果（被解释变量：ROA）</div>
+<table>
+<thead>
+<tr><th>变量</th><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th></tr>
+</thead>
+<tbody>
+<tr><td>CBEC×Post</td><td>-0.0124***<br>(0.0008)</td><td>-0.0014<br>(0.0009)</td><td>-0.0072***<br>(0.0009)</td><td>-0.0036***<br>(0.0011)</td></tr>
+<tr><td>控制变量</td><td>是</td><td>是</td><td>是</td><td>是</td></tr>
+<tr><td>年份固定效应</td><td>否</td><td>是</td><td>否</td><td>是</td></tr>
+<tr><td>企业固定效应</td><td>否</td><td>否</td><td>是</td><td>是</td></tr>
+<tr><td>样本量</td><td>56300</td><td>56300</td><td>56300</td><td>56300</td></tr>
+<tr><td>R²</td><td>0.4252</td><td>0.4420</td><td>0.6171</td><td>0.6199</td></tr>
+</tbody>
+</table>
+<p style="font-size:12px;line-height:1.8;max-width:880px;margin:12px auto 0;">
+注：***、**、* 分别表示在 1%、5%、10% 的水平上显著，括号内为企业聚类稳健标准误。<br>
+CBEC×Post 为跨境电商综试区政策交互项（did=treat_c×post_ct）；第(4)列同时纳入控制变量、企业固定效应与年份固定效应，为核心结果。<br>
+被解释变量为 ROA（1%–99% 缩尾）；样本为上市公司。控制变量含 size、lev、growth、tobinq、cashflow、board、indep、top1、listage、firmage；soe 因在企业内不随时间变化被企业固定效应吸收，未纳入。
+</p>
+</body>
+</html>

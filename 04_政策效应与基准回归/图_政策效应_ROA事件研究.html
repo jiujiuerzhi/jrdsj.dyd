@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>跨境电商综试区政策对 ROA 的动态效应（事件研究图）</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  body{font-family:"Microsoft YaHei",sans-serif;margin:24px;color:#222;max-width:900px;}
+  h3{font-size:15px;margin:0 0 4px;font-weight:600;}
+  .sub{font-size:12px;color:#666;margin:0 0 12px;}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:#555;}
+  .legend span{display:flex;align-items:center;gap:4px;}
+  .wrap{position:relative;width:100%;height:440px;}
+  .note{font-size:12px;color:#555;line-height:1.8;margin-top:16px;}
+  .note b{color:#222;}
+</style>
+</head>
+<body>
+<h3>图：跨境电商综试区政策对企业盈利能力（ROA）的动态效应</h3>
+<p class="sub">事件研究法，双向固定效应（企业+年份），因变量 ROA（1%–99% 缩尾），95% 置信区间，基准期 −1</p>
+<div class="legend">
+  <span><span style="width:9px;height:9px;border-radius:50%;background:#D85A30;"></span>显著（95%CI 不含 0）</span>
+  <span><span style="width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #D85A30;"></span>不显著</span>
+  <span><span style="width:14px;border-top:1px dashed #5F5E5A;"></span>0 = 无效应</span>
+</div>
+<div class="wrap"><canvas id="es" role="img" aria-label="ROA 事件研究图：政策前系数不显著，政策后显著为负">ROA 动态处理效应</canvas></div>
+<p class="note">
+<b>怎么从这张图判断政策有没有效果：</b><br>
+1. <b>看政策前（−5 至 −1）</b>：各点系数贴近 0 线，置信区间都跨过 0（空心点）→ 两组在政策前无系统差异，平行趋势假设成立，DID 设计可信。<br>
+2. <b>看政策后（1 至 5）</b>：系数全部落到 0 线下方，且置信区间完全在 0 以下（实心点）→ 政策对 ROA 有<b>显著的负向影响</b>。<br>
+3. <b>看幅度</b>：政策第 5 年 ROA 比政策前低约 1.45 个百分点，且逐年加深 → 影响具有持续性。<br>
+<b>结论</b>：跨境电商综试区政策显著降低了企业 ROA。一个合理解释是：获批后企业为对接跨境电商业务增加了运营/管理费用投入，短期摊薄了利润率；这属于政策实施期的调整成本，不等于长期盈利能力恶化。
+</p>
+<script>
+const lb = ['-5','-4','-3','-2','-1','0','1','2','3','4','5'];
+const b  = [0.089, 0.239, 0.047, -0.139, 0, -0.119, -0.577, -0.898, -1.103, -0.993, -1.446];
+const lo = [-0.189, -0.078, -0.277, -0.444, 0, -0.416, -0.882, -1.188, -1.403, -1.313, -1.770];
+const hi = [0.366, 0.555, 0.371, 0.166, 0, 0.178, -0.273, -0.607, -0.804, -0.674, -1.122];
+const sig = [0,0,0,0,0,0,1,1,1,1,1];
+
+// 插件一：95% 置信区间误差棒（基准期 -1 系数为 0，跳过）
+const errBars = {
+  id: 'eb',
+  afterDatasetsDraw(c) {
+    const meta = c.getDatasetMeta(0);
+    const ctx = c.ctx;
+    const y = c.scales.y;
+    ctx.save();
+    ctx.strokeStyle = '#D85A30';
+    ctx.lineWidth = 1.4;
+    meta.data.forEach((pt, i) => {
+      if (i === 4) return;
+      const yl = y.getPixelForValue(lo[i]);
+      const yh = y.getPixelForValue(hi[i]);
+      const x = pt.x;
+      ctx.beginPath();
+      ctx.moveTo(x, yl);
+      ctx.lineTo(x, yh);
+      ctx.moveTo(x - 3, yl);
+      ctx.lineTo(x + 3, yl);
+      ctx.moveTo(x - 3, yh);
+      ctx.lineTo(x + 3, yh);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+};
+
+// 插件二：0 参考线（无效应基准）
+const zeroLine = {
+  id: 'zl',
+  afterDatasetsDraw(c) {
+    const y = c.scales.y.getPixelForValue(0);
+    const area = c.chartArea;
+    const x = c.ctx;
+    x.save();
+    x.setLineDash([6, 4]);
+    x.strokeStyle = '#5F5E5A';
+    x.lineWidth = 1.2;
+    x.beginPath();
+    x.moveTo(area.left, y);
+    x.lineTo(area.right, y);
+    x.stroke();
+    x.restore();
+  }
+};
+
+new Chart(document.getElementById('es'), {
+  type: 'line',
+  data: {
+    labels: lb,
+    datasets: [{
+      label: '政策效应系数',
+      data: b,
+      borderColor: '#D85A30',
+      backgroundColor: b.map((v, i) => i === 4 ? '#fff' : (sig[i] ? '#D85A30' : '#fff')),
+      borderWidth: 2,
+      pointRadius: 5,
+      pointBorderWidth: 1.5,
+      pointBorderColor: '#D85A30',
+      tension: 0.25
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: c => {
+            const i = c.dataIndex;
+            return '系数 ' + b[i].toFixed(2) + 'pp [' + lo[i].toFixed(2) + ', ' + hi[i].toFixed(2) + ']' + (sig[i] ? ' 显著' : ' 不显著');
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        title: { display: true, text: '相对政策生效年份（-1 为基准期）', font: { size: 12 } },
+        grid: { display: false },
+        ticks: { font: { size: 11 } }
+      },
+      y: {
+        title: { display: true, text: 'ROA 变化（百分点）', font: { size: 12 } },
+        grid: { color: 'rgba(0,0,0,0.06)' },
+        ticks: { font: { size: 11 }, callback: v => v.toFixed(1) + 'pp' }
+      }
+    }
+  },
+  plugins: [errBars, zeroLine]
+});
+</script>
+</body>
+</html>

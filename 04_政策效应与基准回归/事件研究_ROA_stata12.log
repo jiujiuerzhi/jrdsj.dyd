@@ -1,0 +1,233 @@
+
+  ___  ____  ____  ____  ____ (R)
+ /__    /   ____/   /   ____/
+___/   /   /___/   /   /___/   12.0   Copyright 1985-2011 StataCorp LP
+  Statistics/Data Analysis            StataCorp
+                                      4905 Lakeway Drive
+     Special Edition                  College Station, Texas 77845 USA
+                                      800-STATA-PC        http://www.stata.com
+                                      979-696-4600        stata@stata.com
+                                      979-696-4601 (fax)
+
+
+Notes:
+      1.  (/v# option or -set maxvar-) 5000 maximum variables
+      2.  Stata running in batch mode
+
+. do D:\金融大数据\事件研究_ROA_stata12.do 
+
+. *=============================================================================
+> ==
+. * Event-study: effect of CBEC pilot policy on ROA
+. * Stata 12 compatible. Two-way FE (firm FE via xtreg + year dummies).
+. * Control group = never-pilot firms (all event dummies = 0).
+. * Baseline event time = -1 (omitted). Tails pooled: <=-5 and >=5.
+. * Output: 事件研究_ROA_stata.csv (event_time, coef, cilo, cihi, sig)
+. *=============================================================================
+> ==
+. 
+. version 12
+
+. clear all
+
+. set more off
+
+. 
+. local indta  "D:/金融大数据/上市公司_跨境电商试点DID_stata12.dta"
+
+. local outdata "D:/金融大数据/事件研究_ROA_stata.csv"
+
+. 
+. use `"`indta'"', clear
+(Firm panel + CBEC pilot DID variables)
+
+. keep if !missing(roa)
+(7 observations deleted)
+
+. xtset stkcd year
+       panel variable:  stkcd (unbalanced)
+        time variable:  year, 2001 to 2024, but with gaps
+                delta:  1 unit
+
+. 
+. *-----------------------------------------------------------------------------
+> --
+. * 1. Winsorize ROA at 1/99 (manual; Stata 12 has no winsor2)
+. *-----------------------------------------------------------------------------
+> --
+. centile roa, centile(1 99)
+
+                                                       -- Binom. Interp. --
+    Variable |     Obs  Percentile      Centile        [95% Conf. Interval]
+-------------+-------------------------------------------------------------
+         roa |   59234          1      -.205481        -.208251   -.1998725
+             |                 99      .2052495        .2010488      .20711
+
+. local lo = r(c_1)
+
+. local hi = r(c_2)
+
+. gen roa_w = roa
+
+. replace roa_w = `lo' if roa_w < `lo' & !missing(roa_w)
+(592 real changes made)
+
+. replace roa_w = `hi' if roa_w > `hi' & !missing(roa_w)
+(592 real changes made)
+
+. 
+. *-----------------------------------------------------------------------------
+> --
+. * 2. Event-time dummies: -5..+5 (tails pooled), baseline -1 omitted.
+. *    Variable names use "m" for minus: Dm5=-5, Dm4=-4, Dm3=-3, Dm2=-2.
+. *    Never-pilot firms (eff_year missing) keep all dummies = 0 = control group
+> .
+. *-----------------------------------------------------------------------------
+> --
+. gen et = year - eff_year
+(8802 missing values generated)
+
+. gen Dm5 = 0
+
+. gen Dm4 = 0
+
+. gen Dm3 = 0
+
+. gen Dm2 = 0
+
+. gen D0  = 0
+
+. gen D1  = 0
+
+. gen D2  = 0
+
+. gen D3  = 0
+
+. gen D4  = 0
+
+. gen D5  = 0
+
+. replace Dm5 = 1 if et <= -5 & !missing(et)
+(16714 real changes made)
+
+. replace Dm4 = 1 if et == -4
+(2105 real changes made)
+
+. replace Dm3 = 1 if et == -3
+(2271 real changes made)
+
+. replace Dm2 = 1 if et == -2
+(2432 real changes made)
+
+. replace D0  = 1 if et == 0
+(2765 real changes made)
+
+. replace D1  = 1 if et == 1
+(3123 real changes made)
+
+. replace D2  = 1 if et == 2
+(3234 real changes made)
+
+. replace D3  = 1 if et == 3
+(3314 real changes made)
+
+. replace D4  = 1 if et == 4
+(3491 real changes made)
+
+. replace D5  = 1 if et >= 5 & !missing(et)
+(8393 real changes made)
+
+. 
+. *-----------------------------------------------------------------------------
+> --
+. * 3. Two-way FE regression, cluster-robust SE
+. *-----------------------------------------------------------------------------
+> --
+. xtreg roa_w Dm5 Dm4 Dm3 Dm2 D0 D1 D2 D3 D4 D5 i.year, fe vce(cluster stkcd)
+
+Fixed-effects (within) regression               Number of obs      =     59234
+Group variable: stkcd                           Number of groups   =      5271
+
+R-sq:  within  = 0.0909                         Obs per group: min =         1
+       between = 0.0278                                        avg =      11.2
+       overall = 0.0210                                        max =        24
+
+                                                F(33,5270)         =     88.50
+corr(u_i, Xb)  = -0.2041                        Prob > F           =    0.0000
+
+                               (Std. Err. adjusted for 5271 clusters in stkcd)
+------------------------------------------------------------------------------
+             |               Robust
+       roa_w |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+         Dm5 |   .0008854   .0020937     0.42   0.672    -.0032192    .0049899
+         Dm4 |   .0023859   .0017614     1.35   0.176    -.0010673     .005839
+         Dm3 |   .0004665    .001648     0.28   0.777    -.0027643    .0036973
+         Dm2 |  -.0013922   .0013916    -1.00   0.317    -.0041204    .0013359
+          D0 |  -.0011869   .0013897    -0.85   0.393    -.0039113    .0015376
+          D1 |  -.0057748   .0015971    -3.62   0.000    -.0089058   -.0026439
+          D2 |  -.0089788   .0018088    -4.96   0.000    -.0125247   -.0054328
+          D3 |  -.0110356   .0019672    -5.61   0.000    -.0148922   -.0071791
+          D4 |  -.0099344   .0021313    -4.66   0.000    -.0141127   -.0057561
+          D5 |  -.0144609   .0026324    -5.49   0.000    -.0196215   -.0093003
+             |
+        year |
+       2002  |  -.0059727   .0018398    -3.25   0.001    -.0095796   -.0023659
+       2003  |  -.0014023   .0020496    -0.68   0.494    -.0054203    .0026157
+       2004  |   -.003691   .0022745    -1.62   0.105      -.00815    .0007679
+       2005  |  -.0163671   .0025238    -6.49   0.000    -.0213148   -.0114194
+       2006  |  -.0025908   .0023909    -1.08   0.279    -.0072779    .0020963
+       2007  |   .0152546   .0023954     6.37   0.000     .0105587    .0199505
+       2008  |  -.0007637   .0025055    -0.30   0.761    -.0056755    .0041482
+       2009  |   .0079291   .0023426     3.38   0.001     .0033367    .0125216
+       2010  |   .0221607   .0022092    10.03   0.000     .0178296    .0264917
+       2011  |   .0180779   .0022462     8.05   0.000     .0136744    .0224814
+       2012  |   .0064419   .0022726     2.83   0.005     .0019866    .0108972
+       2013  |   .0023902   .0022702     1.05   0.292    -.0020603    .0068407
+       2014  |   .0019444   .0022845     0.85   0.395    -.0025341     .006423
+       2015  |  -.0033972   .0024956    -1.36   0.173    -.0082895    .0014952
+       2016  |   .0025487    .002534     1.01   0.315    -.0024189    .0075164
+       2017  |   .0073591   .0025832     2.85   0.004      .002295    .0124232
+       2018  |  -.0060952   .0027949    -2.18   0.029    -.0115744    -.000616
+       2019  |  -.0074849   .0029165    -2.57   0.010    -.0132024   -.0017674
+       2020  |  -.0075886   .0029681    -2.56   0.011    -.0134073     -.00177
+       2021  |  -.0036701   .0031265    -1.17   0.241    -.0097993    .0024592
+       2022  |  -.0146929   .0032089    -4.58   0.000    -.0209836   -.0084021
+       2023  |   -.024012   .0032257    -7.44   0.000    -.0303357   -.0176883
+       2024  |  -.0329133   .0033682    -9.77   0.000    -.0395164   -.0263102
+             |
+       _cons |   .0473784   .0026487    17.89   0.000     .0421859    .0525709
+-------------+----------------------------------------------------------------
+     sigma_u |  .04764619
+     sigma_e |  .05013691
+         rho |  .47454467   (fraction of variance due to u_i)
+------------------------------------------------------------------------------
+
+. 
+. *-----------------------------------------------------------------------------
+> --
+. * 4. Collect coefficients + 95% CI -> CSV
+. *-----------------------------------------------------------------------------
+> --
+. tempname h
+
+. postfile `h' str8 et coef cilo cihi sig using `"`outdata'"', replace
+(note: file D:/金融大数据/事件研究_ROA_stata.csv not found)
+
+. local klist Dm5 Dm4 Dm3 Dm2 D0 D1 D2 D3 D4 D5
+
+. local tlist "-5" "-4" "-3" "-2" "0" "1" "2" "3" "4" "5"
+
+. local i = 1
+
+. foreach k of local klist {
+  2.     local t : word `i' of `tlist'
+  3.     local c  = _b[`k']
+  4.     local se = _se[`k']
+  5.     local l  = `c' - 1.96*`se'
+  6.     local u  = `c' + 1.96*`se'
+  7.     local s  = 0
+  8.     if (`l' > 0 | `u' < 0) local s = 1
+  9.     post `h' ("`t'") (`c') (`l') (`u') (`s')
+ 10.     local i = `i' + 1
+ 11. }

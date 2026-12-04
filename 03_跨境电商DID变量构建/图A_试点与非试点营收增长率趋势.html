@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图A 试点城市与非试点城市营业收入增长率趋势</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  body { font-family: "Microsoft YaHei", sans-serif; margin: 24px; color: #222; }
+  h3 { font-size: 15px; margin: 0 0 4px; font-weight: 500; }
+  p.sub { font-size: 12px; color: #666; margin: 0 0 14px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; font-size: 12px; color: #555; }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .wrap { position: relative; width: 100%; height: 460px; }
+  .note { font-size: 12px; color: #666; margin-top: 14px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<h3>图A 试点城市与非试点城市营业收入增长率趋势（2001–2024）</h3>
+<p class="sub">纵轴：营业收入增长率年度均值，经 1%–99% 缩尾；横轴：年份</p>
+<div class="legend">
+  <span><span style="width:14px;height:3px;background:#D85A30;"></span>试点城市组 (treat_c=1)</span>
+  <span><span style="width:14px;height:3px;background:#378ADD;"></span>从未试点城市组 (treat_c=0)</span>
+  <span><span style="width:14px;border-top:2px dashed #BA7517;"></span>首批政策生效 (2015)</span>
+</div>
+<div class="wrap"><canvas id="trendA" role="img" aria-label="试点与非试点城市营收增长率趋势">趋势图</canvas></div>
+<p class="note">
+说明：试点组为所有被纳入跨境电商综合试验区的城市企业（treat_c=1），对照组为样本期内从未试点的城市企业（treat_c=0）。
+由于试点分 8 批陆续生效（2015、2016、2019、2020、2020、2022、2023、2025），试点组在早期即包含后来才获批的城市，
+故本图仅作直观描述，不能作为政策效应的因果证据（需另用事件研究图检验平行趋势）。
+数据：上市公司控制变量面板 + 跨境电商试点 DID 变量，59,133 条非空 growth 记录。
+</p>
+<script>
+const years = ['2001','2002','2003','2004','2005','2006','2007','2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const treat = [0.1790,0.2119,0.2462,0.2639,0.1510,0.1818,0.2831,0.1540,0.1195,0.3180,0.2251,0.1219,0.1643,0.1392,0.1281,0.1982,0.2524,0.1578,0.1139,0.0800,0.2420,0.0772,0.0570,0.0379];
+const control = [0.1444,0.1884,0.2210,0.3407,0.1491,0.2084,0.2912,0.1589,0.0585,0.2811,0.2591,0.0974,0.1237,0.0857,0.0499,0.1904,0.2892,0.1596,0.1008,0.0466,0.2748,0.0979,0.0426,0.0333];
+const policyLine = {
+  id: 'policyLine',
+  afterDatasetsDraw(chart) {
+    const x = chart.scales.x.getPixelForValue(14);
+    const {top, bottom} = chart.chartArea;
+    const ctx = chart.ctx;
+    ctx.save();
+    ctx.setLineDash([5,4]);
+    ctx.strokeStyle = '#BA7517';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+    ctx.restore();
+  }
+};
+new Chart(document.getElementById('trendA'), {
+  type: 'line',
+  data: { labels: years, datasets: [
+    { label: '试点城市组', data: treat, borderColor: '#D85A30', backgroundColor: '#D85A30', borderWidth: 2, pointRadius: 2.5, tension: 0.25 },
+    { label: '从未试点城市组', data: control, borderColor: '#378ADD', backgroundColor: '#378ADD', borderWidth: 2, pointRadius: 2.5, tension: 0.25 }
+  ]},
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + (c.parsed.y*100).toFixed(1) + '%' } } },
+    scales: {
+      x: { ticks: { maxRotation: 45, font: {size: 11} }, grid: {display: false}, title: {display: true, text: '年份', font: {size: 12}} },
+      y: { ticks: { callback: v => (v*100).toFixed(0) + '%', font: {size: 11} }, grid: {color: 'rgba(0,0,0,0.06)'}, title: {display: true, text: '营业收入增长率均值（1%–99%缩尾）', font: {size: 12}} }
+    }
+  },
+  plugins: [policyLine]
+});
+</script>
+</body>
+</html>
